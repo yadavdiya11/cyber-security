@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VPN Tunnel & Encryption Simulator</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #38bdf8; margin-bottom: 5px; }
+        p.sub { text-align: center; color: #94a3b8; margin-top: 0; }
+        .grid { display: flex; gap: 20px; max-width: 1100px; margin: 20px auto; flex-wrap: wrap; }
+        .card { background: #1e293b; padding: 20px; border-radius: 10px; flex: 1; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+        .status-on { color: #4ade80; font-weight: bold; }
+        .status-off { color: #f87171; font-weight: bold; }
+        input[type="text"] { width: 94%; padding: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; margin-bottom: 12px; }
+        button { padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-right: 8px; margin-bottom: 8px; }
+        .btn-connect { background: #0284c7; color: white; }
+        .btn-disconnect { background: #dc2626; color: white; }
+        .btn-vpn { background: #16a34a; color: white; }
+        .btn-plain { background: #d97706; color: white; }
+        table { width: 100%; max-width: 1100px; margin: 20px auto; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; font-size: 13px; }
+        th { background: #334155; color: #38bdf8; }
+        .badge-safe { background: #14532d; color: #86efac; padding: 4px 8px; border-radius: 4px; }
+        .badge-vuln { background: #7f1d1d; color: #fca5a5; padding: 4px 8px; border-radius: 4px; }
+        code { color: #fbbf24; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Mini Project: Virtual Private Network (VPN) Simulator</h1>
+    <p class="sub">Real-Time UDP Cryptographic Tunnel & Packet Sniffer Comparison</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>1. VPN Tunnel Interface (wg0)</h3>
+            <p>Tunnel Status: <span class="_STATUS_CLASS">TUNNEL_STATUS_</span></p>
+            <p>Virtual Tunnel IPs: <code>10.0.0.2 (Client) &lt;===&gt; 10.0.0.1 (Server)</code></p>
+            <p>Client Public Key: <code>_CLIENT_KEY_</code></p>
+            <p>Server Public Key: <code>_SERVER_KEY_</code></p>
+            <p>Shared Session Secret: <code>_SESSION_KEY_</code></p>
+            <p>Latest Handshake: <b>_HANDSHAKE</b> | Data Transferred: <b>BYTES_ Bytes</b></p>
+            <form method="POST" action="/toggle">
+                <button type="submit" name="action" value="connect" class="btn-connect">Establish VPN Handshake</button>
+                <button type="submit" name="action" value="disconnect" class="btn-disconnect">Disconnect Tunnel</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>2. Transmit Sensitive Data</h3>
+            <p>Send a confidential message across the network and compare what an attacker sees with and without the VPN tunnel:</p>
+            <form method="POST" action="/send">
+                <input type="text" name="payload" value="Username: admin | Password: Secret@2026" required>
+                <br>
+                <button type="submit" name="mode" value="plain" class="btn-plain">Send WITHOUT VPN (Public Wi-Fi)</button>
+                <button type="submit" name="mode" value="vpn" class="btn-vpn">Send WITH VPN Tunnel (Encrypted)</button>
+            </form>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Connection Mode</th>
+                <th>Routing Path</th>
+                <th>What Hacker / Wireshark Sees (Public Network)</th>
+                <th>What VPN Server Decrypts</th>
+                <th>Security Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            _TABLE_ROWS_
+        </tbody>
+    </table>
+</body>
+</html>
